@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DigiDoc-Kasper — stav vývoje k 27. 11. 2026 (poledne)</title>
+  <title>DigiDoc-Kasper — stav vývoje k 30. 11. 2026</title>
   <style>
     :root {
       color-scheme: light;
@@ -229,7 +229,7 @@
     <div class="filters" id="filters"></div>
     <div class="plan">
       <div class="timeline" id="timeline"></div>
-      <div class="now-label" id="now-label">27. 11. poledne · jste tady</div>
+      <div class="now-label" id="now-label">30. 11. · jste tady</div>
       <div class="now-line" id="now-line"></div>
       <div class="board" id="board"></div>
     </div>
@@ -275,7 +275,7 @@
         <tr>
           <td>KT47–KT49</td>
           <td>Vývoj BE + FE ≈100 h</td>
-          <td><span class="warn">Propad: BE API časů stále nezačato. Zbývá 27. 11. KT48. BL: záložky reportů (mock). DS/ŠJ: DigiDoc údržba · prototyp ≠ dodávka. Report BE do 2. 12. na kritické hraně.</span></td>
+          <td><span class="warn">Propad: BE API časů stále nezačato. KT49 běží. BL: shell filtrů (mock). DS/ŠJ: DigiDoc údržba · prototyp ≠ dodávka. Report BE do 2. 12. na kritické hraně.</span></td>
         </tr>
         <tr>
           <td>KT50</td>
@@ -321,18 +321,19 @@
             { plan: "BE úkoly KT47 — propad", status: "nezacato", note: "Migrace, CRUD, Start/Stop nezačato → přesunuto do KT48/49." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Migrace datového modelu · 4 h", status: "nezacato", note: "Přesun z KT47. Priorita dnes 27. 11. Blokuje BE." },
-            { plan: "Správa důvodů (BE) · 6 h", status: "nezacato", note: "Přesun z KT47. Hned po migraci." },
-            { plan: "Start/Stop API — start · 6 h", status: "nezacato", note: "Přesun z KT47. Dokončení 4 h v KT49." },
+            { plan: "BE úkoly KT48 — propad", status: "nezacato", note: "Migrace, CRUD, Start/Stop v KT48 nezačato → celé v KT49." },
             { plan: "Prototyp + DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Prototyp UX + DigiDoc údržba. Nejsou výrobní časy v produkci." }
           ]},
           { phase: "kt49", items: [
-            { plan: "Start/Stop API — dokončení · 4 h", status: "plan", note: "Zbytek z KT48." },
-            { plan: "Převzetí, směny, checklist BE · 8 h", status: "plan", note: "Přesun z KT48 — ustoupilo startu BE." },
+            { plan: "Migrace datového modelu · 4 h", status: "nezacato", note: "Propad z KT48. Priorita teď. Blokuje BE." },
+            { plan: "Správa důvodů (BE) · 6 h", status: "nezacato", note: "Propad z KT48. Hned po migraci." },
+            { plan: "Start/Stop API · 10 h", status: "nezacato", note: "Propad z KT48 — celé nezačato." },
+            { plan: "Převzetí, směny, checklist BE · 8 h", status: "plan", note: "Ustoupí startu BE." },
             { plan: "Report BE · 8 h", status: "plan", note: "Kritická cesta do 2. 12. · UPOZORNĚNÍ: ohroženo skluzem BE." },
             { plan: "Opravy API · 8 h", status: "plan", note: "Po Reportu. Riziko přesahu do KT50." },
             { plan: "Export data · 4 h", status: "plan", note: "3.–4. 12. · DS bez TB." },
-            { plan: "FE převzetí — část 1 · 2 h", status: "nezacato", note: "Až po Start/Stop. Zatím jen prototyp." }
+            { plan: "FE převzetí — část 1 · 2 h", status: "nezacato", note: "Až po Start/Stop. Zatím jen prototyp." },
+            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Checklist / poznámky / dokončené zakázky · ne výrobní časy." }
           ]},
           { phase: "kt50", items: [
             { plan: "Opravy API — přesah", status: "plan", note: "Pokud nestihne KT49." },
@@ -350,17 +351,18 @@
             { plan: "FE shell z prototypu (DS)", status: "hotovo", note: "Náhled od DS. BL dodává produkční FE." }
           ]},
           { phase: "kt47", items: [
-            { plan: "Report shell (UI) · 8 h", status: "castecne", note: "Hlavička + záložky (mock počty). Tabulky/filtry ještě ne." },
+            { plan: "Report shell (UI) · 8 h", status: "castecne", note: "Hlavička + záložky (mock počty). Hotovo jako shell." },
             { plan: "UI důvodů · 4 h", status: "castecne", note: "Modal mock: add, inline edit, smazání v UI. Napojení na API chybí." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Reporty — filtry a záložky · 6 h", status: "castecne", note: "Záložky s mock počty. Filtry a tabulky ještě ne · přesah KT49." },
-            { plan: "Detail shell (UI) · 7 h", status: "nezacato", note: "Stránka jednoho záznamu: layout + tlačítka. Jinak přesah KT49." }
+            { plan: "Reporty — filtry a záložky · 6 h", status: "castecne", note: "Shell filtrů (mock) · sekce výsledků/tabulka prázdná." },
+            { plan: "Detail shell (UI) · 7 h", status: "nezacato", note: "Propad do KT49." }
           ]},
           { phase: "kt49", items: [
+            { plan: "Detail shell (UI) · 7 h", status: "nezacato", note: "Propad z KT48 · layout + tlačítka." },
+            { plan: "Dokončení filtrů / tabulky", status: "castecne", note: "Shell filtrů je · doplnit layout výsledků." },
             { plan: "Napojení reportů / úpravy detailu · 7 h", status: "plan", note: "Po Report BE (2. 12.) · do 3. 12. dopoledne. UPOZORNĚNÍ: závisí na BE." },
-            { plan: "Právě běží · 4 h", status: "nezacato", note: "Do 3. 12. dopoledne · pak TB." },
-            { plan: "Přesah filtrů / detailu", status: "plan", note: "Pokud nestihne KT48." }
+            { plan: "Právě běží · 4 h", status: "nezacato", note: "Do 3. 12. dopoledne · pak TB." }
           ]},
           { phase: "kt50", items: [
             { plan: "Export UI · 2 h", status: "plan", note: "Po TB · začátek týdne." },
@@ -378,16 +380,18 @@
           ]},
           { phase: "kt47", items: [
             { plan: "UX prototyp obrazovek", status: "hotovo", note: "Náhled. Nejde o produkční dodávku." },
-            { plan: "Start FE výrobních časů", status: "castecne", note: "Hlavička + záložky (mock) + modal. BE API časů nezačato." }
+            { plan: "Start FE výrobních časů", status: "castecne", note: "Hlavička + záložky + modal + shell filtrů. BE API časů nezačato." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Upozornění · termín 14. 12.", status: "nezacato", note: "Ohroženo: produkční BE na nule. Nutný okamžitý start migrace/CRUD/Start-Stop. Prototyp ≠ dodávka." },
+            { plan: "Upozornění · termín 14. 12.", status: "nezacato", note: "Ohroženo: produkční BE na nule. KT48 bez startu BE časů." },
             { plan: "Údržba DigiDocu (mimo časy)", status: "castecne", note: "Mimo plán časů." },
-            { plan: "ŠJ · výpomoc BE", status: "castecne", note: "Merguje DigiDoc údržbu (auth, upload, hub, login…) · mimo plán výrobních časů." }
+            { plan: "ŠJ · výpomoc BE", status: "castecne", note: "DigiDoc údržba (mergy) · mimo plán výrobních časů." }
           ]},
           { phase: "kt49", items: [
+            { plan: "Upozornění · termín 14. 12.", status: "nezacato", note: "Ohroženo: BE časů stále na nule. Nutný okamžitý start migrace/CRUD/Start-Stop. Prototyp ≠ dodávka." },
             { plan: "Team building 3.–4. 12.", status: "plan", note: "Jen BL. DS pracuje." },
-            { plan: "Napojení FE na živá data", status: "plan", note: "BL do 3. 12. dopoledne · jen pokud Report BE stihne 2. 12." }
+            { plan: "Napojení FE na živá data", status: "plan", note: "BL do 3. 12. dopoledne · jen pokud Report BE stihne 2. 12." },
+            { plan: "ŠJ · výpomoc BE", status: "castecne", note: "DigiDoc údržba · mimo plán výrobních časů." }
           ]},
           { phase: "kt50", items: [
             { plan: "DS 9. 12. půl dne mimo", status: "plan", note: "Live a bugfix ne na 9. 12. odpoledne." },
@@ -455,8 +459,8 @@
           const top = mark.below ? "32px" : "0";
           return `<div class="tick" style="left:${mark.at * 100}%;top:${top};transform:${shift}">${mark.label}</div>`;
         }).join("");
-      // Sloupce 5+7+7+7+6=32. KT48 = 3. fáze (index 2). 27. 11. poledne ≈ 4,5/5.
-      const today = (5 + 7 + 7 * (4.5 / 5)) / 32;
+      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. ≈ 0,5/5.
+      const today = (5 + 7 + 7 + 7 * (0.5 / 5)) / 32;
       // 180px osoba + 8px gap
       const left = `calc(188px + (100% - 188px) * ${today})`;
       document.getElementById("now-label").style.left = left;
@@ -465,7 +469,7 @@
 
     function renderBoard() {
       const head = `<div></div>` + phases.map((phase) =>
-        `<div class="phase-label${phase.id === "kt48" ? " now" : ""}">${phase.label}<small>${phase.when}</small></div>`
+        `<div class="phase-label${phase.id === "kt49" ? " now" : ""}">${phase.label}<small>${phase.when}</small></div>`
       ).join("");
       const body = lanes.map((lane) => {
         const who = `<div class="who"><strong>${lane.person}</strong><span>${lane.scope}</span></div>`;

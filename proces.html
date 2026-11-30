@@ -320,7 +320,7 @@
         </tbody>
       </table>
     </div>
-    <p class="foot">Handoffy: Migrace+CRUD+Start/Stop (KT48 teď · zbývá dnes) → Převzetí+Report BE do 2. 12. (KT49, <span class="warn">ohroženo</span>) → BL napojení do 3. 12. dopoledne · TB jen BL · Export BE KT49 / Export UI KT50 · testy KT50 · <span class="warn">nasazení 14. 12. ohroženo bez okamžitého startu BE</span>. ŠJ: DigiDoc údržba (ne výrobní časy). Prototyp ≠ dodávka.</p>
+    <p class="foot">Handoffy: Migrace+CRUD+Start/Stop (KT49 teď · BE stále nezačato) → Převzetí+Report BE do 2. 12. (<span class="warn">ohroženo</span>) → BL napojení do 3. 12. dopoledne · TB jen BL · Export BE KT49 / Export UI KT50 · testy KT50 · <span class="warn">nasazení 14. 12. ohroženo bez okamžitého startu BE</span>. ŠJ: DigiDoc údržba (ne výrobní časy). Prototyp ≠ dodávka. Stav k 30. 11.</p>
   </main>
   <script>
     const statusLabel = { hotovo: "Hotovo", castecne: "Probíhá", plan: "Plán" };
@@ -339,8 +339,8 @@
             { n: "1", title: "Zahájení směny", text: "Na tabletu zvolí zakázku/pracoviště a spustí měření času.", status: "plan" }
           ]},
           { title: "DS · BE", steps: [
-            { n: "2", title: "Start API", text: "Endpoint startu měření: založí záznam, vrátí stav „běží“, naváže na model časů. Součást Start/Stop API. Nezačato.", status: "plan" },
-            { title: "Model + migrace", text: "Tabulky pro výrobní časy, důvody, směny/převzetí + EF migrace. Bez toho nejde žádné měřicí API. Nezačato.", status: "plan", kind: "store" }
+            { n: "2", title: "Start API", text: "Endpoint startu měření: založí záznam, vrátí stav „běží“, naváže na model časů. Součást Start/Stop API. Nezačato · KT49.", status: "plan" },
+            { title: "Model + migrace", text: "Tabulky pro výrobní časy, důvody, směny/převzetí + EF migrace. Bez toho nejde žádné měřicí API. Nezačato · priorita KT49.", status: "plan", kind: "store" }
           ]},
           { title: "DS · FE", steps: [
             { n: "3", title: "Lišta měření", text: "Horní/ovládací lišta na tabletu: start, pauza, stop, stav běhu, důvod. Prototyp existuje · produkční FE nezačato.", status: "castecne" },
@@ -426,9 +426,9 @@
         lead: "Kancelářské reporty: shell (hlavička) probíhá; filtry, detail, živá data a opravy až po BE. Prototyp ≠ dodávka.",
         lanes: [
           { title: "BL · shell", steps: [
-            { n: "1", title: "Report shell", text: "Kostra stránky Reporty: nadpis, navigace, tlačítka, záložky. Bez tabulek a dat. Hlavička + záložky (mock) · probíhá.", status: "castecne" },
-            { n: "2", title: "Filtry a záložky", text: "Záložky pohledů s mock počty hotové. Filtry období/pracoviště a layout tabulky ještě chybí. Probíhá.", status: "castecne" },
-            { n: "3", title: "Detail shell", text: "Stránka jednoho záznamu: layout, tlačítka ± / důvod / smazat — zatím bez živých dat. Nezačato.", status: "plan" }
+            { n: "1", title: "Report shell", text: "Kostra stránky Reporty: nadpis, navigace, tlačítka, záložky. Hlavička + záložky (mock) · probíhá.", status: "castecne" },
+            { n: "2", title: "Filtry a záložky", text: "Záložky + shell filtrů (mock: období, pracoviště, zakázka, prvek, pracovník). Sekce výsledků/tabulka prázdná. Probíhá.", status: "castecne" },
+            { n: "3", title: "Detail shell", text: "Stránka jednoho záznamu: layout, tlačítka ± / důvod / smazat — zatím bez živých dat. Nezačato · KT49.", status: "plan" }
           ]},
           { title: "DS · API", steps: [
             { n: "4", title: "Report + filtry API", text: "Endpointy přehledů: stránkování, filtry, data do tabulek. Blokuje živé UC-06/07. Nezačato · ohroženo.", status: "plan" },

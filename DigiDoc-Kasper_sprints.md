@@ -1,15 +1,15 @@
-# DigiDoc-Kasper — plán a stav k 27. 11. 2026 (poledne)
+# DigiDoc-Kasper — plán a stav k 30. 11. 2026
 
 DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100 h, testy 14 h (BL 10 + DS bugfix 4). Výjimky: svátek 17. 11.; team building 3. 12. půl + 4. 12. volno (**jen BL**; DS pracuje); DS půl dne mimo 9. 12.
 
-**Upozornění — termín 14. 12. je ohrožený.** Produkční BE (migrace, CRUD, Start/Stop) je stále **nezačaté**. DS kapacita jde do DigiDoc údržby a prototypu (≠ dodávka). Zbývá **dnes** KT48 (27. 11.). Handoff Report BE do **2. 12.** je na kritické hraně.
+**Upozornění — termín 14. 12. je ohrožený.** Produkční BE (migrace, CRUD, Start/Stop) je stále **nezačaté**. KT48 skončilo bez startu BE časů — celý blok je v **KT49**. Handoff Report BE do **2. 12.** je na kritické hraně. DS kapacita jde do DigiDoc údržby (≠ dodávka výrobních časů).
 
 **Aktuální stav:**
-- BL — produkční FE: hlavička reportů + záložky (mock počty) + modal důvodů (add/edit/smazání UI); filtry/tabulky/detail a API chybí.
+- BL — produkční FE: hlavička reportů + záložky (mock počty) + modal důvodů + **shell filtrů** (období, pracoviště, zakázka, prvek, pracovník · mock); sekce výsledků/tabulka prázdná; detail shell a API chybí.
 - DS — prototyp UX hotový jako náhled · **≠ dodávka**.
-- DS — DigiDoc údržba · **mimo plán časů**.
+- DS — DigiDoc údržba (checklist, poznámky, dokončené zakázky…) · **mimo plán časů**.
 - BE výrobních časů: **žádný kód**.
-- **ŠJ** — výpomoc BE: merguje DigiDoc údržbu (auth, upload, hub, login…) · **mimo plán výrobních časů**.
+- **ŠJ** — výpomoc BE: DigiDoc údržba (mergy do develop) · **mimo plán výrobních časů**.
 
 **Pravidlo:** prototyp ≠ hotová dodávka.
 
@@ -27,7 +27,7 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 
 | Dráha | Co | Poznámka |
 | --- | --- | --- |
-| BL | Stránka Časy / reporty | Hlavička + záložky (mock) + modal důvodů |
+| BL | Stránka Časy / reporty | Hlavička + záložky + modal + shell filtrů (mock) · tabulka výsledků ještě ne |
 | DS | DigiDoc údržba | Mimo plán časů |
 | DS | Prototyp | UX náhled · ≠ dodávka |
 | ŠJ | Výpomoc BE | DigiDoc údržba (mergy) · mimo plán časů |
@@ -36,15 +36,15 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 
 | Úkol | Bylo | Nově | Proč |
 | --- | --- | --- | --- |
-| Migrace EF · 4 h | KT47 | **KT48** (zbývá 27. 11.) | Nezačato · blokuje BE |
-| CRUD důvodů BE · 6 h | KT47 | **KT48** | Nezačato |
-| Start/Stop API · 10 h | KT47–48 | **KT48 start + KT49 dokončení** | Celé nezačato |
+| Migrace EF · 4 h | KT47→48 | **KT49** | Nezačato · blokuje BE |
+| CRUD důvodů BE · 6 h | KT47→48 | **KT49** | Nezačato |
+| Start/Stop API · 10 h | KT47–48 | **KT49** | Celé nezačato |
 | Převzetí / směny / checklist · 8 h | KT48 | **KT49** | Nezačato · ustoupí startu BE |
 | Report BE · 8 h | KT48–49 | **KT49 · do 2. 12.** | Kritická cesta · **ohroženo** |
 | Opravy API · 8 h | KT49 | **KT49 / přesah KT50** | Po Reportu · riziko přesahu |
 | Export data · 4 h | KT49 | **KT49** (3.–4. 12., DS bez TB) | Po opravách / souběžně |
 | Lišta / FE převzetí | KT48–49 | **KT49–50** | Až po Start/Stop API |
-| BL filtry + detail shell · 13 h | KT48 | **KT48 zbývá / přesah KT49** | Záložky mock · filtry/detail ještě ne |
+| BL filtry + detail shell · 13 h | KT48 | **filtry probíhají · detail → KT49** | Shell filtrů mock · tabulka/detail ještě ne |
 | BL napojení + Právě běží · 11 h | KT49 | **KT49 do 3. 12. dopoledne** | Závisí na Report BE · **ohroženo** |
 
 ## Co se pod úkoly očekává
@@ -156,9 +156,9 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | Plán | Stav | Kde teď |
 | --- | --- | --- |
 | FE prototyp | UX hotovo · ne dodávka | prototyp |
-| Migrace EF · 4 h | Nezačato | **KT48 teď** |
-| CRUD důvodů BE · 6 h | Nezačato | **KT48 teď** |
-| Start/Stop API · 10 h | Nezačato | KT48 část + KT49 zbytek |
+| Migrace EF · 4 h | Nezačato | **KT49 teď** |
+| CRUD důvodů BE · 6 h | Nezačato | **KT49 teď** |
+| Start/Stop API · 10 h | Nezačato | **KT49** |
 | Převzetí, směny, checklist · 8 h | Nezačato | **KT49** |
 | Report BE · 8 h | Nezačato | **KT49 do 2. 12. · ohroženo** |
 | Opravy API · 8 h | Nezačato | KT49 / přesah KT50 |
@@ -171,8 +171,8 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | Plán | Stav | Kde teď |
 | --- | --- | --- |
 | Report shell + UI důvodů | Probíhá (hlavička + záložky + modal) | smazání UI ano · API chybí |
-| Filtry a záložky · 6 h | Probíhá (záložky mock) | filtry/tabulky ještě ne · přesah KT49 |
-| Detail shell · 7 h | Nezačato | KT48 zbývá / přesah KT49 |
+| Filtry a záložky · 6 h | Probíhá (shell filtrů mock) | sekce výsledků/tabulka prázdná · detail → KT49 |
+| Detail shell · 7 h | Nezačato | **KT49** |
 | Napojení reportů/detailu · 7 h | Plán | KT49 do 3. 12. dopoledne · závisí na BE |
 | Právě běží · 4 h | Nezačato | KT49 do 3. 12. dopoledne |
 | Export UI · 2 h | Plán | začátek KT50 (po TB) |
@@ -184,7 +184,7 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | --- | --- | --- |
 | KT45 | Analýza a UX/UI | Hotovo |
 | KT46 | Schválení TN | Hotovo · návrh schválen |
-| KT47–KT49 | Vývoj ≈100 h | **Propad:** BE API časů nezačato. Zbývá 27. 11. KT48. ŠJ: DigiDoc údržba. Prototyp ≠ dodávka. |
+| KT47–KT49 | Vývoj ≈100 h | **Propad:** BE API časů nezačato. KT49 běží. BL: shell filtrů (mock). ŠJ: DigiDoc údržba. Prototyp ≠ dodávka. |
 | KT50 | Testy 10–16 h | Plán 7.–13. 12. · hrozí zkrácení, pokud sklouzne napojení |
 | KT51 | Nasazení 14. 12. | **Upozornění — ohroženo** · drží se jen při okamžitém startu produkčního BE |
 
@@ -198,8 +198,8 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 
 | Kdo | Zbývá do konce KT49 | Nutné hodiny do handoffů | Verdikt |
 | --- | --- | --- | --- |
-| DS | dnes KT48 + 5 dní KT49 ≈ 6 MD | Migrace+CRUD+Start/Stop+Převzetí+Report ≈ 36 h před/ skrz 2. 12. | **Těsné** · bez další práce na prototypu / údržbě |
-| BL | dnes KT48 + 3,5 dne KT49 | Filtry+detail+napojení+Právě běží ≈ 24 h | OK, **pokud** Report BE stihne 2. 12. |
+| DS | 5 dní KT49 | Migrace+CRUD+Start/Stop+Převzetí+Report ≈ 36 h před/ skrz 2. 12. | **Těsné** · bez další práce na prototypu / údržbě |
+| BL | 3,5 dne KT49 (+ filtry/detail) | Dokončení filtrů/detail + napojení + Právě běží | OK, **pokud** Report BE stihne 2. 12. |
 
 Kritická cesta: **Migrace → CRUD → Start/Stop → Report BE (2. 12.) → BL napojení (3. 12. dopoledne) → testy KT50 → nasazení 14. 12.**
 
@@ -213,10 +213,10 @@ Kritická cesta: **Migrace → CRUD → Start/Stop → Report BE (2. 12.) → BL
 
 ## Rizika
 
-- **Termín 14. 12. ohrožen** — produkční BE stále na nule; DS kapacita šla do prototypu a DigiDoc údržby.
+- **Termín 14. 12. ohrožen** — produkční BE stále na nule; DS kapacita šla do DigiDoc údržby.
 - Report BE do 2. 12. na kritické hraně → skluz zkrátí testy KT50.
 - Prototyp vytváří dojem hotového FE.
 
 ## Osa
 
-27. 11. poledne · jste tady (5. den KT48 · poslední). BL: hlavička + záložky (mock) + modal. BE výrobních časů bez kódu. DS: prototyp + DigiDoc údržba mimo plán. ŠJ: merguje DigiDoc údržbu (ne výrobní časy). **14. 12. ohroženo**, pokud BE nezačne hned.
+30. 11. · jste tady (1. den KT49). BL: hlavička + záložky + modal + shell filtrů (mock). BE výrobních časů bez kódu. DS/ŠJ: DigiDoc údržba mimo plán časů. Prototyp ≠ dodávka. **14. 12. ohroženo**, pokud BE nezačne hned.

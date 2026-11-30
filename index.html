@@ -229,7 +229,7 @@
     <div class="filters" id="filters"></div>
     <div class="plan">
       <div class="timeline" id="timeline"></div>
-      <div class="now-label" id="now-label">30. 11. dopoledne · jste tady</div>
+      <div class="now-label" id="now-label">30. 11. poledne · jste tady</div>
       <div class="now-line" id="now-line"></div>
       <div class="board" id="board"></div>
     </div>
@@ -455,8 +455,8 @@
           const top = mark.below ? "32px" : "0";
           return `<div class="tick" style="left:${mark.at * 100}%;top:${top};transform:${shift}">${mark.label}</div>`;
         }).join("");
-      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. dopoledne ≈ 1/5.
-      const today = (5 + 7 + 7 + 7 * (1 / 5)) / 32;
+      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. poledne ≈ 1,5/5.
+      const today = (5 + 7 + 7 + 7 * (1.5 / 5)) / 32;
       // 180px osoba + 8px gap
       const left = `calc(188px + (100% - 188px) * ${today})`;
       document.getElementById("now-label").style.left = left;

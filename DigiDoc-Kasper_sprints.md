@@ -1,4 +1,4 @@
-# DigiDoc-Kasper — plán a stav k 30. 11. 2026 dopoledne
+﻿# DigiDoc-Kasper — plán a stav k 30. 11. 2026 poledne
 
 DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100 h, testy 14 h (BL 10 + DS bugfix 4). Výjimky: svátek 17. 11.; team building 3. 12. půl + 4. 12. volno (**jen BL**; DS pracuje); DS půl dne mimo 9. 12.
 
@@ -30,7 +30,7 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | --- | --- | --- |
 | DS | DigiDoc údržba | Mimo plán časů (checklist tablety, dokončené zakázky…) |
 | ŠJ | Výpomoc BE | DigiDoc údržba (mergy) · mimo plán časů |
-| DS | Doladění výrobních časů | Testy, race conditions, hub · probíhá |
+| DS | Doladění výrobních časů | Testy, race, hub, pojmenování workstation · probíhá |
 
 ## Zbývá (plán)
 
@@ -181,4 +181,4 @@ Kritická cesta: **Export + Právě běží → testy KT50 → nasazení 14. 12.
 
 ## Osa
 
-30. 11. dopoledne · jste tady (1. den KT49). Jádro výrobních časů (migrace, měření, reporty, opravy, lišta) hotové. Zbývá Export XLSX a Právě běží. DS/ŠJ: DigiDoc údržba mimo plán časů.
+30. 11. poledne · jste tady (1. den KT49). Jádro výrobních časů (migrace, měření, reporty, opravy, lišta) hotové. Zbývá Export XLSX a Právě běží. DS/ŠJ: DigiDoc údržba mimo plán časů.

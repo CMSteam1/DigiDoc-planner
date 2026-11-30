@@ -247,11 +247,11 @@
         <tr><td>Export data</td><td>data ke stažení · Excel/CSV · stejné filtry jako reporty</td></tr>
         <tr><td>FE převzetí / lišta</td><td>lišta na tabletu · start/pauza/stop · předání směny · napojení API</td></tr>
         <tr><td>Live napojení</td><td>živý přehled · aktualizace z API · Právě běží</td></tr>
-        <tr><td>Report shell</td><td>stránka Reporty · hlavička · tlačítka · bez živých dat</td></tr>
-        <tr><td>UI důvodů</td><td>dialog · přidání · úprava · smazání (s BE) · napojení API</td></tr>
-        <tr><td>Reporty — filtry a záložky</td><td>filtry · záložky · tabulka layout · mock OK do API</td></tr>
-        <tr><td>Detail shell</td><td>stránka jednoho záznamu · layout · tlačítka akcí · bez živých dat</td></tr>
-        <tr><td>Napojení reportů / detailu</td><td>reálná data · úpravy přes API · prázdná/chybová data</td></tr>
+        <tr><td>Report shell</td><td>BL: stránka Reporty · hlavička · záložky · DS doplnil produkci</td></tr>
+        <tr><td>UI důvodů</td><td>BL: mock dialog · DS: napojení na API</td></tr>
+        <tr><td>Reporty — filtry a záložky</td><td>BL: shell filtrů (mock) · DS: živé filtry + tabulky</td></tr>
+        <tr><td>Detail shell</td><td>plán BL · dodal DS (RecordsDetail + opravy)</td></tr>
+        <tr><td>Napojení reportů / detailu</td><td>plán BL · dodal DS (živá data)</td></tr>
         <tr><td>Právě běží</td><td>živá měření · stavy běží/pauza · napojení live API</td></tr>
         <tr><td>Export UI</td><td>tlačítko · dialog · stažení souboru</td></tr>
         <tr><td>Testování UC / UI</td><td>průchod UC · obrazovky/hlášky · zápis chyb</td></tr>
@@ -332,6 +332,7 @@
             { plan: "Report BE · 8 h", status: "hotovo", note: "Agregace + filtry + záložky." },
             { plan: "Opravy API · 8 h", status: "hotovo", note: "Úpravy záznamů / prostojů / skrytí." },
             { plan: "FE lišta + reporty + detail", status: "hotovo", note: "Pila / lis / CNC + živé reporty." },
+            { plan: "FE úkoly z plánu BL (převzetí)", status: "hotovo", note: "DS dodělal: napojení důvodů na API, živé filtry/tabulky, RecordsDetail, napojení reportů." },
             { plan: "Export data · 4 h", status: "nezacato", note: "Endpoint zatím 501 · FE vypnuté." },
             { plan: "Právě běží / Live · 2 h", status: "nezacato", note: "Záložka je · obsah ještě ne." },
             { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Checklist tablety / dokončené zakázky · ne výrobní časy." }
@@ -350,16 +351,16 @@
             { plan: "FE shell z prototypu (DS)", status: "hotovo", note: "Náhled od DS · nahrazen produkčním FE." }
           ]},
           { phase: "kt47", items: [
-            { plan: "Report shell (UI) · 8 h", status: "hotovo", note: "Hlavička + záložky · součást produkčních reportů." },
-            { plan: "UI důvodů · 4 h", status: "hotovo", note: "Modal napojený na API." }
+            { plan: "Report shell (UI) · 8 h", status: "hotovo", note: "BL: hlavička + CountedTabs. Produkční doplnění DS." },
+            { plan: "UI důvodů · 4 h", status: "castecne", note: "BL: mock modal (add/edit/smazání). Napojení na API · DS." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Reporty — filtry a záložky · 6 h", status: "hotovo", note: "Živé filtry a tabulky." },
-            { plan: "Detail shell (UI) · 7 h", status: "hotovo", note: "Okno záznamů + opravy." }
+            { plan: "Reporty — filtry a záložky · 6 h", status: "castecne", note: "BL: shell filtrů (mock). Živé filtry + tabulky · DS." },
+            { plan: "Detail shell (UI) · 7 h", status: "hotovo", note: "Plán BL · reálně dodal DS (RecordsDetail + opravy)." }
           ]},
           { phase: "kt49", items: [
-            { plan: "Napojení reportů / úpravy detailu · 7 h", status: "hotovo", note: "Živá data z Report/Opravy API." },
-            { plan: "Právě běží · 4 h", status: "nezacato", note: "Záložka bez obsahu · před TB." }
+            { plan: "Napojení reportů / úpravy detailu · 7 h", status: "hotovo", note: "Plán BL · reálně dodal DS (živá data)." },
+            { plan: "Právě běží · 4 h", status: "nezacato", note: "Záložka bez obsahu · před TB · stále u BL." }
           ]},
           { phase: "kt50", items: [
             { plan: "Export UI · 2 h", status: "plan", note: "Po Export BE · po TB." },

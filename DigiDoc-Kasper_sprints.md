@@ -21,8 +21,8 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | DS | Opravy API (záznamy / prostoje) | Hotovo |
 | DS | Převzetí / checklist / auto-konec směny | Hotovo (součást měření) |
 | DS | FE lišta měření (pila / lis / CNC) | Hotovo · napojení na API |
-| DS / BL | Reporty FE + filtry + detail | Hotovo · živá data · záložka Právě běží bez obsahu |
-| DS / BL | UI důvodů napojené na API | Hotovo |
+| BL → DS | Reporty FE + filtry + detail | BL shell/mock · **živá data a detail dodal DS** · Právě běží bez obsahu |
+| BL → DS | UI důvodů | BL mock modal · **napojení na API dodal DS** |
 
 ## Probíhá
 
@@ -127,19 +127,25 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | Report BE · 8 h | **Hotovo** | KT49 (před 2. 12.) |
 | Opravy API · 8 h | **Hotovo** | KT49 |
 | FE lišta + reporty + detail | **Hotovo** | napojení na API |
+| FE úkoly z plánu BL (převzetí) | **Hotovo** | napojení důvodů, živé filtry/tabulky, RecordsDetail |
 | Export data · 4 h | Nezačato (stub 501) | KT49 |
 | Právě běží / Live · 2 h | Nezačato (záložka prázdná) | KT49–50 |
 | Bugfix · 4 h | Plán | KT50 |
 
 ### BL — 48 h (38 vývoj + 10 testy)
 
-| Plán | Stav | Kde teď |
-| --- | --- | --- |
-| Report shell + UI důvodů + filtry + detail | **Hotovo** (produkční FE s DS) | mock shell nahrazen |
-| Napojení reportů/detailu | **Hotovo** | živá data |
-| Právě běží · 4 h | Nezačato | záložka bez obsahu |
-| Export UI · 2 h | Plán | po Export BE · po TB |
-| Testování UC/UI · 10 h | Plán | KT50 |
+Úkoly byly v plánu u BL; část produkce **dodělal / převzal DS**.
+
+| Plán | BL dodala | DS dodělal | Stav |
+| --- | --- | --- | --- |
+| Report shell · 8 h | hlavička + záložky | produkční doplnění | Hotovo (shell BL) |
+| UI důvodů · 4 h | mock modal | napojení na API | Částečně BL · API DS |
+| Filtry a záložky · 6 h | shell filtrů (mock) | živé filtry + tabulky | Částečně BL · live DS |
+| Detail shell · 7 h | — | RecordsDetail + opravy | **Hotovo · dělal DS** |
+| Napojení reportů/detailu · 7 h | — | živá data | **Hotovo · dělal DS** |
+| Právě běží · 4 h | záložka v shellu | — | Nezačato (obsah) |
+| Export UI · 2 h | — | — | Plán (po Export BE · po TB) |
+| Testování UC/UI · 10 h | — | — | Plán KT50 |
 
 ## Milníky
 

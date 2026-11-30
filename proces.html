@@ -362,8 +362,8 @@
             { n: "2", title: "Pauza API", text: "StartDowntime / EndDowntime: uloží pauzu + důvod, zastaví interval, stav „pauza“ · hotovo.", status: "hotovo" },
             { n: "3", title: "CRUD důvodů", text: "API číselníku důvodů: seznam, přidat, upravit, smazat, validace · hotovo.", status: "hotovo" }
           ]},
-          { title: "BL · FE · DS doháněl", steps: [
-            { n: "4", title: "UI důvodů", text: "BL: mock modal (add/edit/smazání). Napojení na API (useDowntimeReasons) · DS.", status: "castecne" }
+          { title: "BL / DS · FE", steps: [
+            { n: "4", title: "UI důvodů", text: "BL: mock modal (add/edit/smazání). DS dodal napojení na API (useDowntimeReasons).", status: "castecne" }
           ]},
           { title: "Testy", steps: [
             { n: "5", title: "Ověření pauzy", text: "Pauza s důvodem · správný stav na liště · zápis v datech.", status: "plan" }
@@ -413,8 +413,8 @@
             { n: "1", title: "Agregace", text: "Report BE: součty výrobních časů, pauz, důvodů; data pro tabulky a filtry · hotovo.", status: "hotovo" },
             { title: "Data", text: "Vstup: migrace + uložená měření ze Start/Stop · hotovo.", status: "hotovo", kind: "store" }
           ]},
-          { title: "BL plán · dodal DS", steps: [
-            { n: "2", title: "Zobrazení výsledků", text: "TimeReportsPanel + ReportResults · plánováno BL, dodal DS.", status: "hotovo" }
+          { title: "BL / DS · FE", steps: [
+            { n: "2", title: "Zobrazení výsledků", text: "BL úkol · DS dodal TimeReportsPanel + ReportResults.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "3", title: "Ověření výpočtů", text: "Součty sedí s naměřenými intervaly a důvody.", status: "plan" }
@@ -423,17 +423,17 @@
       },
       {
         id: "uc06", code: "UC-06", title: "Reporting a opravy", status: "castecne",
-        lead: "Reporty jsou živé. Shell/mock dělala BL; živé filtry, detail a napojení dodělal DS (úkoly z plánu BL). Právě běží bez obsahu.",
+        lead: "Reporty jsou živé. BL: shell a mock. DS dodal živé filtry, detail a napojení. Právě běží bez obsahu.",
         lanes: [
           { title: "BL · shell", steps: [
             { n: "1", title: "Report shell", text: "BL: nadpis, navigace, tlačítka, CountedTabs · hotovo.", status: "hotovo" },
-            { n: "2", title: "Filtry a záložky", text: "BL: shell filtrů (mock). Živé filtry + tabulky · DS.", status: "castecne" },
-            { n: "3", title: "Detail shell", text: "Plán BL · RecordsDetail + opravy dodal DS · hotovo.", status: "hotovo" }
+            { n: "2", title: "Filtry a záložky", text: "BL: shell filtrů (mock). DS dodal živé filtry + tabulky.", status: "castecne" },
+            { n: "3", title: "Detail shell", text: "BL úkol · DS dodal RecordsDetail + opravy · hotovo.", status: "hotovo" }
           ]},
-          { title: "DS · API + FE z plánu BL", steps: [
+          { title: "DS · API + FE", steps: [
             { n: "4", title: "Report + filtry API", text: "Endpointy přehledů: stránkování, filtry, data do tabulek · hotovo.", status: "hotovo" },
             { n: "5", title: "Opravy API", text: "EditRecord / EditPause / AddPause / SetHidden · hotovo.", status: "hotovo" },
-            { n: "6", title: "Živé reporty + detail FE", text: "TimeReportsPanel, ReportResults, RecordsDetail — plánováno BL, dodal DS.", status: "hotovo" }
+            { n: "6", title: "Živé reporty + detail FE", text: "DS dodal TimeReportsPanel, ReportResults, RecordsDetail.", status: "hotovo" }
           ]},
           { title: "BL · zbývá", steps: [
             { n: "7", title: "Právě běží", text: "Záložka existuje · obsah / live data ještě ne.", status: "plan" }

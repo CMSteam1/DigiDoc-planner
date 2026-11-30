@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DigiDoc-Kasper — stav vývoje k 30. 11. 2026</title>
+  <title>DigiDoc-Kasper — stav vývoje k 30. 11. 2026 (dopoledne)</title>
   <style>
     :root {
       color-scheme: light;
@@ -229,7 +229,7 @@
     <div class="filters" id="filters"></div>
     <div class="plan">
       <div class="timeline" id="timeline"></div>
-      <div class="now-label" id="now-label">30. 11. · jste tady</div>
+      <div class="now-label" id="now-label">30. 11. dopoledne · jste tady</div>
       <div class="now-line" id="now-line"></div>
       <div class="board" id="board"></div>
     </div>
@@ -275,17 +275,17 @@
         <tr>
           <td>KT47–KT49</td>
           <td>Vývoj BE + FE ≈100 h</td>
-          <td><span class="warn">Propad: BE API časů stále nezačato. KT49 běží. BL: shell filtrů (mock). DS/ŠJ: DigiDoc údržba · prototyp ≠ dodávka. Report BE do 2. 12. na kritické hraně.</span></td>
+          <td>Skok: jádro BE+FE výrobních časů hotové (migrace, měření, reporty, opravy, lišta). Zbývá Export a Právě běží. DS/ŠJ: DigiDoc údržba mimo plán časů.</td>
         </tr>
         <tr>
           <td>KT50</td>
           <td>Interní a zákaznické testy 10–16 h</td>
-          <td>Plán 7.–13. 12. · <span class="warn">hrozí zkrácení při skluzu napojení</span>. DS: ne 9. 12. půl dne.</td>
+          <td>Plán 7.–13. 12. · DS: ne 9. 12. půl dne.</td>
         </tr>
         <tr>
           <td>KT51</td>
           <td>Nasazení a předání</td>
-          <td><span class="warn">Upozornění — 14. 12. ohroženo. Drží se jen při okamžitém startu produkčního BE.</span></td>
+          <td>Plán 14. 12. · jádro je; předáním ještě Export, Právě běží a testy.</td>
         </tr>
       </tbody>
     </table>
@@ -315,30 +315,29 @@
         cells: [
           { phase: "hotovo", items: [
             { plan: "Analýza a návrh", status: "hotovo", note: "S VČ a MP. Technický návrh je připravený." },
-            { plan: "FE prototyp výrobních časů", status: "hotovo", note: "UX náhled · ne dodávka." }
+            { plan: "FE prototyp výrobních časů", status: "hotovo", note: "UX náhled · nahrazen produkčním FE." }
           ]},
           { phase: "kt47", items: [
-            { plan: "BE úkoly KT47 — propad", status: "nezacato", note: "Migrace, CRUD, Start/Stop nezačato → přesunuto do KT48/49." }
+            { plan: "BE úkoly KT47 — propad", status: "hotovo", note: "Doháněno v KT49 · jádro hotové." }
           ]},
           { phase: "kt48", items: [
-            { plan: "BE úkoly KT48 — propad", status: "nezacato", note: "Migrace, CRUD, Start/Stop v KT48 nezačato → celé v KT49." },
-            { plan: "Prototyp + DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Prototyp UX + DigiDoc údržba. Nejsou výrobní časy v produkci." }
+            { plan: "BE úkoly KT48 — propad", status: "hotovo", note: "Doháněno v KT49 · migrace/měření/reporty hotové." },
+            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Souběžně mimo plán časů." }
           ]},
           { phase: "kt49", items: [
-            { plan: "Migrace datového modelu · 4 h", status: "nezacato", note: "Propad z KT48. Priorita teď. Blokuje BE." },
-            { plan: "Správa důvodů (BE) · 6 h", status: "nezacato", note: "Propad z KT48. Hned po migraci." },
-            { plan: "Start/Stop API · 10 h", status: "nezacato", note: "Propad z KT48 — celé nezačato." },
-            { plan: "Převzetí, směny, checklist BE · 8 h", status: "plan", note: "Ustoupí startu BE." },
-            { plan: "Report BE · 8 h", status: "plan", note: "Kritická cesta do 2. 12. · UPOZORNĚNÍ: ohroženo skluzem BE." },
-            { plan: "Opravy API · 8 h", status: "plan", note: "Po Reportu. Riziko přesahu do KT50." },
-            { plan: "Export data · 4 h", status: "plan", note: "3.–4. 12. · DS bez TB." },
-            { plan: "FE převzetí — část 1 · 2 h", status: "nezacato", note: "Až po Start/Stop. Zatím jen prototyp." },
-            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Checklist / poznámky / dokončené zakázky · ne výrobní časy." }
+            { plan: "Migrace datového modelu · 4 h", status: "hotovo", note: "Tabulky výrobních časů + EF migrace." },
+            { plan: "Správa důvodů (BE) · 6 h", status: "hotovo", note: "CRUD + FE napojení." },
+            { plan: "Start/Stop API · 10 h", status: "hotovo", note: "Play / Stop / prostoj · stav pracoviště." },
+            { plan: "Převzetí, checklist, auto-konec · 8 h", status: "hotovo", note: "Součást měření a checklistu." },
+            { plan: "Report BE · 8 h", status: "hotovo", note: "Agregace + filtry + záložky." },
+            { plan: "Opravy API · 8 h", status: "hotovo", note: "Úpravy záznamů / prostojů / skrytí." },
+            { plan: "FE lišta + reporty + detail", status: "hotovo", note: "Pila / lis / CNC + živé reporty." },
+            { plan: "Export data · 4 h", status: "nezacato", note: "Endpoint zatím 501 · FE vypnuté." },
+            { plan: "Právě běží / Live · 2 h", status: "nezacato", note: "Záložka je · obsah ještě ne." },
+            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Checklist tablety / dokončené zakázky · ne výrobní časy." }
           ]},
           { phase: "kt50", items: [
-            { plan: "Opravy API — přesah", status: "plan", note: "Pokud nestihne KT49." },
-            { plan: "FE převzetí — část 2 · 2 h", status: "plan", note: "Ne 9. 12. odpoledne (DS mimo)." },
-            { plan: "Live napojení · 2 h", status: "plan", note: "Živý přehled právě běžící práce." },
+            { plan: "Live / Právě běží — přesah", status: "plan", note: "Pokud nestihne KT49." },
             { plan: "Bugfix z testů · 4 h", status: "plan", note: "Souběžně s testy BL. Ne 9. 12. odpoledne." }
           ]}
         ]
@@ -348,25 +347,23 @@
         scope: "Junior FE · 48 h · 38 h vývoj + 10 h testy",
         cells: [
           { phase: "hotovo", items: [
-            { plan: "FE shell z prototypu (DS)", status: "hotovo", note: "Náhled od DS. BL dodává produkční FE." }
+            { plan: "FE shell z prototypu (DS)", status: "hotovo", note: "Náhled od DS · nahrazen produkčním FE." }
           ]},
           { phase: "kt47", items: [
-            { plan: "Report shell (UI) · 8 h", status: "castecne", note: "Hlavička + záložky (mock počty). Hotovo jako shell." },
-            { plan: "UI důvodů · 4 h", status: "castecne", note: "Modal mock: add, inline edit, smazání v UI. Napojení na API chybí." }
+            { plan: "Report shell (UI) · 8 h", status: "hotovo", note: "Hlavička + záložky · součást produkčních reportů." },
+            { plan: "UI důvodů · 4 h", status: "hotovo", note: "Modal napojený na API." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Reporty — filtry a záložky · 6 h", status: "castecne", note: "Shell filtrů (mock) · sekce výsledků/tabulka prázdná." },
-            { plan: "Detail shell (UI) · 7 h", status: "nezacato", note: "Propad do KT49." }
+            { plan: "Reporty — filtry a záložky · 6 h", status: "hotovo", note: "Živé filtry a tabulky." },
+            { plan: "Detail shell (UI) · 7 h", status: "hotovo", note: "Okno záznamů + opravy." }
           ]},
           { phase: "kt49", items: [
-            { plan: "Detail shell (UI) · 7 h", status: "nezacato", note: "Propad z KT48 · layout + tlačítka." },
-            { plan: "Dokončení filtrů / tabulky", status: "castecne", note: "Shell filtrů je · doplnit layout výsledků." },
-            { plan: "Napojení reportů / úpravy detailu · 7 h", status: "plan", note: "Po Report BE (2. 12.) · do 3. 12. dopoledne. UPOZORNĚNÍ: závisí na BE." },
-            { plan: "Právě běží · 4 h", status: "nezacato", note: "Do 3. 12. dopoledne · pak TB." }
+            { plan: "Napojení reportů / úpravy detailu · 7 h", status: "hotovo", note: "Živá data z Report/Opravy API." },
+            { plan: "Právě běží · 4 h", status: "nezacato", note: "Záložka bez obsahu · před TB." }
           ]},
           { phase: "kt50", items: [
-            { plan: "Export UI · 2 h", status: "plan", note: "Po TB · začátek týdne." },
-            { plan: "Testování UC / UI · 10 h", status: "plan", note: "Hrozí zkrácení při skluzu napojení." }
+            { plan: "Export UI · 2 h", status: "plan", note: "Po Export BE · po TB." },
+            { plan: "Testování UC / UI · 10 h", status: "plan", note: "7.–13. 12." }
           ]}
         ]
       },
@@ -379,23 +376,22 @@
             { plan: "Schválení TN (KT46)", status: "hotovo", note: "Návrh schválen." }
           ]},
           { phase: "kt47", items: [
-            { plan: "UX prototyp obrazovek", status: "hotovo", note: "Náhled. Nejde o produkční dodávku." },
-            { plan: "Start FE výrobních časů", status: "castecne", note: "Hlavička + záložky + modal + shell filtrů. BE API časů nezačato." }
+            { plan: "UX prototyp obrazovek", status: "hotovo", note: "Náhled · nahrazen produkčním FE." },
+            { plan: "Start FE výrobních časů", status: "hotovo", note: "Produkční lišta + reporty." }
           ]},
           { phase: "kt48", items: [
-            { plan: "Upozornění · termín 14. 12.", status: "nezacato", note: "Ohroženo: produkční BE na nule. KT48 bez startu BE časů." },
             { plan: "Údržba DigiDocu (mimo časy)", status: "castecne", note: "Mimo plán časů." },
             { plan: "ŠJ · výpomoc BE", status: "castecne", note: "DigiDoc údržba (mergy) · mimo plán výrobních časů." }
           ]},
           { phase: "kt49", items: [
-            { plan: "Upozornění · termín 14. 12.", status: "nezacato", note: "Ohroženo: BE časů stále na nule. Nutný okamžitý start migrace/CRUD/Start-Stop. Prototyp ≠ dodávka." },
+            { plan: "Jádro výrobních časů", status: "hotovo", note: "Migrace · měření · reporty · opravy · lišta." },
             { plan: "Team building 3.–4. 12.", status: "plan", note: "Jen BL. DS pracuje." },
-            { plan: "Napojení FE na živá data", status: "plan", note: "BL do 3. 12. dopoledne · jen pokud Report BE stihne 2. 12." },
+            { plan: "Export + Právě běží", status: "nezacato", note: "Zbývá do uzavření vývoje." },
             { plan: "ŠJ · výpomoc BE", status: "castecne", note: "DigiDoc údržba · mimo plán výrobních časů." }
           ]},
           { phase: "kt50", items: [
-            { plan: "DS 9. 12. půl dne mimo", status: "plan", note: "Live a bugfix ne na 9. 12. odpoledne." },
-            { plan: "Nasazení a předání (KT51)", status: "plan", note: "Cíl 14. 12. · UPOZORNĚNÍ: ohroženo skluzem BE." }
+            { plan: "DS 9. 12. půl dne mimo", status: "plan", note: "Bugfix ne na 9. 12. odpoledne." },
+            { plan: "Nasazení a předání (KT51)", status: "plan", note: "Cíl 14. 12. · po Exportu, Právě běží a testech." }
           ]}
         ]
       }
@@ -459,8 +455,8 @@
           const top = mark.below ? "32px" : "0";
           return `<div class="tick" style="left:${mark.at * 100}%;top:${top};transform:${shift}">${mark.label}</div>`;
         }).join("");
-      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. ≈ 0,5/5.
-      const today = (5 + 7 + 7 + 7 * (0.5 / 5)) / 32;
+      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. dopoledne ≈ 1/5.
+      const today = (5 + 7 + 7 + 7 * (1 / 5)) / 32;
       // 180px osoba + 8px gap
       const left = `calc(188px + (100% - 188px) * ${today})`;
       document.getElementById("now-label").style.left = left;

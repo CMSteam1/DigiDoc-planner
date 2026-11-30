@@ -320,7 +320,7 @@
         </tbody>
       </table>
     </div>
-    <p class="foot">Handoffy: Migrace+CRUD+Start/Stop (KT49 teď · BE stále nezačato) → Převzetí+Report BE do 2. 12. (<span class="warn">ohroženo</span>) → BL napojení do 3. 12. dopoledne · TB jen BL · Export BE KT49 / Export UI KT50 · testy KT50 · <span class="warn">nasazení 14. 12. ohroženo bez okamžitého startu BE</span>. ŠJ: DigiDoc údržba (ne výrobní časy). Prototyp ≠ dodávka. Stav k 30. 11.</p>
+    <p class="foot">Handoffy: Migrace+CRUD+Start/Stop+Report+Opravy <strong>hotovo</strong> → zbývá Export BE · Právě běží / Live · Export UI KT50 · testy KT50 · nasazení 14. 12. ŠJ: DigiDoc údržba (ne výrobní časy). Stav k 30. 11. dopoledne.</p>
   </main>
   <script>
     const statusLabel = { hotovo: "Hotovo", castecne: "Probíhá", plan: "Plán" };
@@ -332,19 +332,19 @@
     ];
     const cases = [
       {
-        id: "uc01", code: "UC-01", title: "Zahájení", status: "castecne",
-        lead: "Obsluha spustí měření na tabletu. Potřeba: migrace + Start API + produkční lišta. Prototyp lišty ≠ dodávka; BE zatím nezačato.",
+        id: "uc01", code: "UC-01", title: "Zahájení", status: "hotovo",
+        lead: "Obsluha spustí měření na tabletu. Migrace, Start API i produkční lišta (pila/lis/CNC) jsou hotové a napojené.",
         lanes: [
           { title: "Tablet / obsluha", steps: [
-            { n: "1", title: "Zahájení směny", text: "Na tabletu zvolí zakázku/pracoviště a spustí měření času.", status: "plan" }
+            { n: "1", title: "Zahájení směny", text: "Na tabletu zvolí zakázku/pracoviště a spustí měření času.", status: "hotovo" }
           ]},
           { title: "DS · BE", steps: [
-            { n: "2", title: "Start API", text: "Endpoint startu měření: založí záznam, vrátí stav „běží“, naváže na model časů. Součást Start/Stop API. Nezačato · KT49.", status: "plan" },
-            { title: "Model + migrace", text: "Tabulky pro výrobní časy, důvody, směny/převzetí + EF migrace. Bez toho nejde žádné měřicí API. Nezačato · priorita KT49.", status: "plan", kind: "store" }
+            { n: "2", title: "Start API", text: "Endpoint startu měření: založí záznam, vrátí stav „běží“, naváže na model časů. Součást Start/Stop API · hotovo.", status: "hotovo" },
+            { title: "Model + migrace", text: "Tabulky pro výrobní časy, důvody, směny/převzetí + EF migrace (AddProductionTime) · hotovo.", status: "hotovo", kind: "store" }
           ]},
           { title: "DS · FE", steps: [
-            { n: "3", title: "Lišta měření", text: "Horní/ovládací lišta na tabletu: start, pauza, stop, stav běhu, důvod. Prototyp existuje · produkční FE nezačato.", status: "castecne" },
-            { n: "4", title: "FE převzetí", text: "UI předání práce jiné osobě/směně (kdo přebírá, potvrzení). Prototyp náhled · produkce nezačato.", status: "plan" }
+            { n: "3", title: "Lišta měření", text: "ProductionTimeBar na pile/lisu/CNC: start, pauza, stop, stav běhu, důvod · napojeno na API.", status: "hotovo" },
+            { n: "4", title: "FE převzetí", text: "Převzetí / checklist / auto-konec směny v MeasureService + FE · hotovo.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "5", title: "UC test", text: "Průchod zahájení na pile/lisu/CNC · hlášky · zápis chyb.", status: "plan" }
@@ -352,18 +352,18 @@
         ]
       },
       {
-        id: "uc02", code: "UC-02", title: "Přerušení", status: "castecne",
-        lead: "Obsluha přeruší měření a vybere důvod prostoje. UI důvodů částečně (mock včetně smazání v UI); CRUD BE a napojení API chybí.",
+        id: "uc02", code: "UC-02", title: "Přerušení", status: "hotovo",
+        lead: "Obsluha přeruší měření a vybere důvod prostoje. CRUD důvodů BE i UI (useDowntimeReasons → API) jsou hotové.",
         lanes: [
           { title: "Obsluha", steps: [
-            { n: "1", title: "Pauza", text: "Na liště dá pauzu a vybere důvod, proč se nestojí u výroby.", status: "plan" }
+            { n: "1", title: "Pauza", text: "Na liště dá pauzu a vybere důvod, proč se nestojí u výroby.", status: "hotovo" }
           ]},
           { title: "DS · BE", steps: [
-            { n: "2", title: "Pauza API", text: "Uloží pauzu + důvod, zastaví běžící interval, vrátí stav „pauza“. Součást Start/Stop. Nezačato.", status: "plan" },
-            { n: "3", title: "CRUD důvodů", text: "API číselníku důvodů: seznam, přidat, upravit, smazat, validace. Handoff pro UI. Nezačato.", status: "plan" }
+            { n: "2", title: "Pauza API", text: "StartDowntime / EndDowntime: uloží pauzu + důvod, zastaví interval, stav „pauza“ · hotovo.", status: "hotovo" },
+            { n: "3", title: "CRUD důvodů", text: "API číselníku důvodů: seznam, přidat, upravit, smazat, validace · hotovo.", status: "hotovo" }
           ]},
           { title: "BL · FE", steps: [
-            { n: "4", title: "UI důvodů", text: "Dialog číselníku: seznam, přidání, inline edit, smazání v UI. Napojení na API chybí (zatím mock). Probíhá.", status: "castecne" }
+            { n: "4", title: "UI důvodů", text: "Dialog číselníku napojený na API (useDowntimeReasons) · hotovo.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "5", title: "Ověření pauzy", text: "Pauza s důvodem · správný stav na liště · zápis v datech.", status: "plan" }
@@ -371,15 +371,15 @@
         ]
       },
       {
-        id: "uc03", code: "UC-03", title: "Pokračování", status: "plan",
-        lead: "Po pauze obsluha obnoví měření. Stejné Start/Stop API a lišta jako u zahájení.",
+        id: "uc03", code: "UC-03", title: "Pokračování", status: "hotovo",
+        lead: "Po pauze obsluha obnoví měření. Start/Stop API i produkční lišta jsou hotové.",
         lanes: [
           { title: "Obsluha", steps: [
-            { n: "1", title: "Pokračovat", text: "Na liště obnoví přerušené měření a pokračuje ve výrobě.", status: "plan" }
+            { n: "1", title: "Pokračovat", text: "Na liště obnoví přerušené měření a pokračuje ve výrobě.", status: "hotovo" }
           ]},
           { title: "DS · API + lišta", steps: [
-            { n: "2", title: "Resume API", text: "Endpoint pokračování: nový běžící interval po pauze, stav „běží“. Součást Start/Stop. Nezačato.", status: "plan" },
-            { n: "3", title: "Stav na liště", text: "Lišta ukáže běží vs pauza, aktuální důvod, ovládání pokračovat. Prototyp ano · produkce ne.", status: "castecne" }
+            { n: "2", title: "Resume API", text: "Endpoint pokračování / EndDowntime: nový běžící interval, stav „běží“ · hotovo.", status: "hotovo" },
+            { n: "3", title: "Stav na liště", text: "Lišta ukáže běží vs pauza, aktuální důvod, ovládání · napojeno na GetWorkplaceState.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "4", title: "UC test", text: "Pauza → pokračovat → správné součty času.", status: "plan" }
@@ -387,18 +387,18 @@
         ]
       },
       {
-        id: "uc04", code: "UC-04", title: "Dokončení", status: "plan",
-        lead: "Ukončení měření, případně předání směny a checklist. FE převzetí dělá DS.",
+        id: "uc04", code: "UC-04", title: "Dokončení", status: "hotovo",
+        lead: "Ukončení měření, předání směny a checklist. Stop API i převzetí/checklist/auto-konec jsou hotové.",
         lanes: [
           { title: "Obsluha", steps: [
-            { n: "1", title: "Stop / předání", text: "Dokončí zakázku/směnu, nebo předá rozpracované jiné osobě.", status: "plan" }
+            { n: "1", title: "Stop / předání", text: "Dokončí zakázku/směnu, nebo předá rozpracované jiné osobě.", status: "hotovo" }
           ]},
           { title: "DS · BE", steps: [
-            { n: "2", title: "Stop API", text: "Ukončí měření, uzavře intervaly, finální stav. Dokončení Start/Stop. Nezačato.", status: "plan" },
-            { n: "3", title: "Převzetí / směny / checklist", text: "BE: kdo předává/přebírá, evidence směny, checklist při dokončení + validace položek. Nezačato (KT49).", status: "plan" }
+            { n: "2", title: "Stop API", text: "Ukončí měření, uzavře intervaly, finální stav · hotovo.", status: "hotovo" },
+            { n: "3", title: "Převzetí / směny / checklist", text: "BE v MeasureService: předání, evidence směny, checklist, auto-konec · hotovo.", status: "hotovo" }
           ]},
           { title: "DS · FE", steps: [
-            { n: "4", title: "FE převzetí", text: "Obrazovky předání: výběr osoby, potvrzení, návaznost na checklist. Napojení na BE převzetí. Nezačato.", status: "plan" }
+            { n: "4", title: "FE převzetí", text: "Obrazovky předání a checklist napojené na měření · hotovo.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "5", title: "UC test", text: "Stop · předání · checklist · správné uzavření záznamu.", status: "plan" }
@@ -406,15 +406,15 @@
         ]
       },
       {
-        id: "uc05", code: "UC-05", title: "Výpočet", status: "plan",
-        lead: "Backend spočítá výrobní časy (běh, pauzy, součty). Report BE je na kritické cestě · handoff ohrožen.",
+        id: "uc05", code: "UC-05", title: "Výpočet", status: "hotovo",
+        lead: "Backend agreguje výrobní časy; reporty FE ukazují živá data (ne mock).",
         lanes: [
           { title: "DS · BE", steps: [
-            { n: "1", title: "Agregace", text: "Report BE: součty výrobních časů, pauz, důvodů; data pro tabulky a filtry. Nezačato · ohroženo.", status: "plan" },
-            { title: "Data", text: "Vstup: migrace + uložená měření ze Start/Stop. Bez toho není co agregovat.", status: "plan", kind: "store" }
+            { n: "1", title: "Agregace", text: "Report BE: součty výrobních časů, pauz, důvodů; data pro tabulky a filtry · hotovo.", status: "hotovo" },
+            { title: "Data", text: "Vstup: migrace + uložená měření ze Start/Stop · hotovo.", status: "hotovo", kind: "store" }
           ]},
           { title: "BL · FE", steps: [
-            { n: "2", title: "Zobrazení výsledků", text: "V reportech a detailu ukázat spočtené časy (ne jen mock). Součást napojení reportů.", status: "plan" }
+            { n: "2", title: "Zobrazení výsledků", text: "TimeReportsPanel + ReportResults: spočtené časy z API · hotovo.", status: "hotovo" }
           ]},
           { title: "Testy", steps: [
             { n: "3", title: "Ověření výpočtů", text: "Součty sedí s naměřenými intervaly a důvody.", status: "plan" }
@@ -423,20 +423,20 @@
       },
       {
         id: "uc06", code: "UC-06", title: "Reporting a opravy", status: "castecne",
-        lead: "Kancelářské reporty: shell (hlavička) probíhá; filtry, detail, živá data a opravy až po BE. Prototyp ≠ dodávka.",
+        lead: "Reporty, filtry, detail a opravy jsou hotové a živé. Záložka Právě běží existuje, obsah ještě chybí.",
         lanes: [
           { title: "BL · shell", steps: [
-            { n: "1", title: "Report shell", text: "Kostra stránky Reporty: nadpis, navigace, tlačítka, záložky. Hlavička + záložky (mock) · probíhá.", status: "castecne" },
-            { n: "2", title: "Filtry a záložky", text: "Záložky + shell filtrů (mock: období, pracoviště, zakázka, prvek, pracovník). Sekce výsledků/tabulka prázdná. Probíhá.", status: "castecne" },
-            { n: "3", title: "Detail shell", text: "Stránka jednoho záznamu: layout, tlačítka ± / důvod / smazat — zatím bez živých dat. Nezačato · KT49.", status: "plan" }
+            { n: "1", title: "Report shell", text: "Stránka Reporty: nadpis, navigace, tlačítka, záložky · hotovo.", status: "hotovo" },
+            { n: "2", title: "Filtry a záložky", text: "Živé filtry a tabulky výsledků (období, pracoviště, zakázka, prvek, pracovník) · hotovo.", status: "hotovo" },
+            { n: "3", title: "Detail shell", text: "RecordsDetail: layout + úpravy záznamů / prostojů · hotovo.", status: "hotovo" }
           ]},
           { title: "DS · API", steps: [
-            { n: "4", title: "Report + filtry API", text: "Endpointy přehledů: stránkování, filtry, data do tabulek. Blokuje živé UC-06/07. Nezačato · ohroženo.", status: "plan" },
-            { n: "5", title: "Opravy API", text: "Úpravy uložených záznamů: ± čas, změna důvodu, přidání, smazání, oprávnění. Nezačato.", status: "plan" }
+            { n: "4", title: "Report + filtry API", text: "Endpointy přehledů: stránkování, filtry, data do tabulek · hotovo.", status: "hotovo" },
+            { n: "5", title: "Opravy API", text: "EditRecord / EditPause / AddPause / SetHidden · hotovo.", status: "hotovo" }
           ]},
           { title: "BL · napojení", steps: [
-            { n: "6", title: "Úpravy v detailu", text: "Napojit detail shell na Opravy API: formuláře, validace, refresh po uložení. Po BE.", status: "plan" },
-            { n: "7", title: "Právě běží", text: "Obrazovka živých měření (běží/pauza), napojení na live data. Prototyp náhled · produkce ne.", status: "plan" }
+            { n: "6", title: "Úpravy v detailu", text: "Detail napojený na Opravy API · hotovo.", status: "hotovo" },
+            { n: "7", title: "Právě běží", text: "Záložka existuje · obsah / live data ještě ne.", status: "plan" }
           ]},
           { title: "Testy", steps: [
             { n: "8", title: "UC / UI test", text: "Reporty, filtry, detail, opravy, Právě běží · zápis chyb.", status: "plan" }
@@ -444,18 +444,18 @@
         ]
       },
       {
-        id: "uc07", code: "UC-07", title: "Historie", status: "plan",
-        lead: "Prohlížení minulých záznamů a export. Export data (DS) pak Export UI (BL).",
+        id: "uc07", code: "UC-07", title: "Historie", status: "castecne",
+        lead: "Historie v reportech je živá. Export XLSX a Live / Právě běží ještě zbývají.",
         lanes: [
           { title: "BL · UI", steps: [
-            { n: "1", title: "Historie v reportech", text: "Pohled na minulé dny/zakázky v reportech (ne jen právě běžící). Layout + napojení na report data.", status: "plan" }
+            { n: "1", title: "Historie v reportech", text: "Pohled na minulé dny/zakázky v reportech · živá data · hotovo.", status: "hotovo" }
           ]},
           { title: "DS · BE", steps: [
-            { n: "2", title: "Export data", text: "Backend připraví soubor (Excel/CSV) se stejnými filtry jako reporty. Nezačato.", status: "plan" },
-            { n: "3", title: "Live API", text: "API/stream pro živý přehled běžící práce (podklad Právě běží). Nezačato.", status: "plan" }
+            { n: "2", title: "Export data", text: "Backend XLSX zatím vrací 501 NotBuiltYet · FE tlačítko vypnuté.", status: "plan" },
+            { n: "3", title: "Live API", text: "API/stream pro živý přehled běžící práce (podklad Právě běží) · nezačato.", status: "plan" }
           ]},
           { title: "BL · FE", steps: [
-            { n: "4", title: "Export UI", text: "Tlačítko export, dialog/potvrzení, stažení souboru z Export data API. Nezačato.", status: "plan" }
+            { n: "4", title: "Export UI", text: "Tlačítko export zatím vypnuté · čeká na Export BE.", status: "plan" }
           ]},
           { title: "Testy", steps: [
             { n: "5", title: "Ověření historie", text: "Historie sedí s uloženými časy · export otevřený a úplný.", status: "plan" }

@@ -290,14 +290,14 @@
     <p class="share-note" id="share-note" hidden></p>
     <div class="hero">
       <h1>DigiDoc 2.0 — evidence výrobních časů</h1>
-      <p class="sub">Milníky vývoje · stav k 30. 11. 2026. Červená čára ukazuje, kde se vývoj právě nachází.</p>
+      <p class="sub">Milníky vývoje · stav k 30. 11. 2026 dopoledne. Červená čára ukazuje, kde se vývoj právě nachází.</p>
     </div>
 
     <div class="stage">
       <div class="axis-wrap">
         <div class="axis-track"></div>
         <div class="axis-progress" id="progress"></div>
-        <div class="now-label" id="now-label">30. 11. · tady jsme</div>
+        <div class="now-label" id="now-label">30. 11. dopoledne · tady jsme</div>
         <div class="now-line" id="now-line"></div>
         <div class="milestones">
           <article class="ms done">
@@ -332,7 +332,7 @@
             <b>KT49</b>
             <span class="when">30. 11.–6. 12.</span>
             <p class="title">Dokončení vývoje</p>
-            <p class="desc">Dokončení backendu, napojení živých dat a opravy. Část týmu má 3.–4. 12. team building; vývoj na backendu pokračuje.</p>
+            <p class="desc">Jádro evidence času a reportů je hotové. Doplňuje se export a živý přehled. Část týmu má 3.–4. 12. team building; vývoj pokračuje.</p>
             <span class="state">Probíhá</span>
           </article>
           <article class="ms plan">
@@ -361,8 +361,8 @@
     </div>
   </main>
   <script>
-    // KT49 = index 4 ze 7. 30. 11. ≈ 0,5/5
-    const NOW_AT = (4 + 0.5 / 5) / 7;
+    // KT49 = index 4 ze 7. 30. 11. dopoledne ≈ 1/5
+    const NOW_AT = (4 + 1 / 5) / 7;
     const progress = document.getElementById("progress");
     const nowLine = document.getElementById("now-line");
     const nowLabel = document.getElementById("now-label");

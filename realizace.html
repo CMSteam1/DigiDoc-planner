@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DigiDoc-Kasper — plán realizace k 30. 11. 2026</title>
+  <title>DigiDoc-Kasper — plán realizace k 30. 11. 2026 (dopoledne)</title>
   <style>
     :root {
       color-scheme: light;
@@ -143,9 +143,9 @@
     <div class="stage-axis" aria-label="Časová osa etap">
       <div class="stage done"><b>KT45</b><span>Analýza a UX/UI · VČ, MP, DS</span></div>
       <div class="stage done"><b>KT46</b><span>Schválení TN · hotovo</span></div>
-      <div class="stage part"><b>KT47</b><span>FE stub Časy · BE API časů ne</span></div>
-      <div class="stage part"><b>KT48</b><span>BL reporty + filtry · BE ne</span></div>
-      <div class="stage part"><b>KT49</b><span>jste tady · BE stále ne · BL TB</span></div>
+      <div class="stage done"><b>KT47</b><span>FE stub · dohnáno v KT49</span></div>
+      <div class="stage done"><b>KT48</b><span>shell · dohnáno v KT49</span></div>
+      <div class="stage part"><b>KT49</b><span>jste tady · jádro hotové</span></div>
       <div class="stage"><b>KT50</b><span>Testy 10–16 h</span></div>
       <div class="stage"><b>KT51</b><span>Nasazení a předání</span></div>
     </div>
@@ -182,7 +182,7 @@
         <div class="when">do 18. 11. · prototyp</div>
         <div>
           <h2>FE prototyp výrobních časů</h2>
-          <p>DS má UX náhled (localStorage): lišta, reporty, detail, důvody, Právě běží, export. Prototyp je hotový jako náhled — ≠ produkční dodávka. Produkční FE úkoly BL/DS zůstávají otevřené.</p>
+          <p>DS měl UX náhled (localStorage): lišta, reporty, detail, důvody, Právě běží, export. Prototyp je nahrazen produkčním FE — jádro měření a reportů je hotové.</p>
           <span class="tag">Hotovo</span>
         </div>
       </article>
@@ -237,50 +237,41 @@
       </article>
 
       <article class="event risk">
-        <div class="when">30. 11. · upozornění · jste tady</div>
-        <div>
-          <h2>Termín 14. 12. ohrožen</h2>
-          <p>Produkční BE (migrace, CRUD, Start/Stop) je stále <strong>nezačaté</strong>. KT48 skončilo bez startu BE časů — celý blok je v KT49. Report BE do 2. 12. je na kritické hraně. 14. 12. se drží jen při okamžitém startu BE. DS/ŠJ: DigiDoc údržba · mimo plán výrobních časů. Prototyp ≠ dodávka.</p>
-          <span class="tag">Riziko</span>
-        </div>
-      </article>
-
-      <article class="event risk">
         <div class="when">3. 12. půl dne · 4. 12. volno</div>
         <div>
           <h2>Team building · výpadek jen BL</h2>
-          <p><strong>DS pracuje</strong> i 3.–4. 12. BL: 3,5 dne v KT49. Report BE do 2. 12. a BL napojení do 3. 12. dopoledne jsou <span class="warn">ohrožené skluzem BE</span>.</p>
+          <p><strong>DS pracuje</strong> i 3.–4. 12. BL: 3,5 dne v KT49. Jádro výrobních časů je hotové — zbývá Export a Právě běží.</p>
           <span class="tag">Výjimka</span>
         </div>
       </article>
 
       <article class="event part">
-        <div class="when">Týden 3 · KT49<br>30. 11.–6. 12. · jste tady · 30. 11.</div>
+        <div class="when">Týden 3 · KT49<br>30. 11.–6. 12. · jste tady · 30. 11. dopoledne</div>
         <div>
-          <h2>Start BE časů + napojení <span class="hours">DS 5 dní · BL 3,5 dne</span></h2>
+          <h2>Jádro výrobních časů hotové · zbývá Export a Právě běží <span class="hours">DS 5 dní · BL 3,5 dne</span></h2>
           <div class="person">
-            <strong>DS · priorita teď</strong>
+            <strong>DS</strong>
             <ol>
-              <li>Migrace EF 4 h — propad · nezačato</li>
-              <li>CRUD důvodů BE 6 h — nezačato</li>
-              <li>Start/Stop API 10 h — celé nezačato</li>
-              <li>Převzetí/směny/checklist 8 h</li>
-              <li>Report BE 8 h → handoff do <strong>2. 12.</strong> · <span class="warn">ohroženo</span></li>
-              <li>Opravy API 8 h · riziko přesahu KT50</li>
-              <li>Export data 4 h · 3.–4. 12. (DS bez TB)</li>
-              <li>FE převzetí 2 h</li>
+              <li>Migrace EF · <strong>hotovo</strong></li>
+              <li>CRUD důvodů BE · <strong>hotovo</strong></li>
+              <li>Start/Stop API · <strong>hotovo</strong></li>
+              <li>Převzetí / checklist / auto-konec směny · <strong>hotovo</strong></li>
+              <li>Report BE + filtry · <strong>hotovo</strong> (před 2. 12.)</li>
+              <li>Opravy API · <strong>hotovo</strong></li>
+              <li>FE lišta (pila/lis/CNC) + reporty + detail · <strong>hotovo</strong></li>
+              <li>Export data 4 h — zatím stub 501 · FE vypnuté</li>
+              <li>Právě běží / Live — záložka bez obsahu</li>
               <li>DigiDoc údržba · mimo plán časů</li>
             </ol>
           </div>
           <div class="person">
-            <strong>BL · 11 h (+ filtry/detail)</strong>
+            <strong>BL</strong>
             <ol>
-              <li>Dokončení filtrů / layout výsledků · shell filtrů už je</li>
-              <li>Detail shell 7 h — propad z KT48 · nezačato</li>
-              <li>Napojení reportů/detailu · 7 h · do <strong>3. 12. dopoledne</strong> · závisí na BE</li>
-              <li>Právě běží 4 h</li>
+              <li>Reporty / filtry / detail / napojení · <strong>hotovo</strong> (s DS)</li>
+              <li>UI důvodů na API · <strong>hotovo</strong></li>
+              <li>Právě běží 4 h — nezačato</li>
             </ol>
-            <p>Export UI 2 h → začátek KT50 po TB.</p>
+            <p>Export UI 2 h → KT50 po TB a po Export BE.</p>
           </div>
         </div>
       </article>
@@ -313,7 +304,7 @@
               <li>Testování UC / UI · 10 h</li>
             </ol>
           </div>
-          <p class="note warn">BL testuje 10 h; DS současně bugfix 4 h. Nasazení 14. 12. ohroženo při skluzu napojení.</p>
+          <p class="note warn">BL testuje 10 h; DS současně bugfix 4 h. Před testy ještě Export XLSX a Právě běží.</p>
         </div>
       </article>
 
@@ -347,10 +338,11 @@
           <div class="person">
             <ol>
               <li>KT46 schválení TN · hotovo.</li>
-              <li class="warn"><strong>Upozornění:</strong> 14. 12. ohroženo — produkční BE stále nezačaté; KT48 bez startu BE časů; DS/ŠJ: DigiDoc údržba.</li>
-              <li>Team building 3.–4. 12. — jen BL; DS pracuje. Kritická cesta Report BE 2. 12.</li>
+              <li>Jádro BE+FE výrobních časů hotové — zbývá Export XLSX a Právě běží.</li>
+              <li>Team building 3.–4. 12. — jen BL; DS pracuje.</li>
               <li>Svátek 17. 11. + DS 9. 12. půl dne mimo.</li>
-              <li>BL testuje 10 h v KT50 — hrozí zkrácení při skluzu napojení.</li>
+              <li>DigiDoc údržba bere DS kapacitu souběžně.</li>
+              <li>BL testuje 10 h v KT50.</li>
             </ol>
           </div>
           <span class="tag">Rizika</span>

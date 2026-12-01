@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DigiDoc-Kasper — stav vývoje k 30. 11. 2026 (dopoledne)</title>
+  <title>DigiDoc-Kasper — stav vývoje k 1. 12. 2026 (ráno)</title>
   <style>
     :root {
       color-scheme: light;
@@ -229,7 +229,7 @@
     <div class="filters" id="filters"></div>
     <div class="plan">
       <div class="timeline" id="timeline"></div>
-      <div class="now-label" id="now-label">30. 11. poledne · jste tady</div>
+      <div class="now-label" id="now-label">1. 12. ráno · jste tady</div>
       <div class="now-line" id="now-line"></div>
       <div class="board" id="board"></div>
     </div>
@@ -242,7 +242,7 @@
         <tr><td>Správa důvodů (BE)</td><td>seznam · přidat · upravit · smazat · validace</td></tr>
         <tr><td>Start/Stop API</td><td>start · pauza s důvodem · pokračovat · stop · stav běhu</td></tr>
         <tr><td>Převzetí, směny, checklist (BE)</td><td>předání směny · evidence směny · checklist dokončení</td></tr>
-        <tr><td>Report BE</td><td>agregace časů · data do tabulek · filtry · záložky</td></tr>
+        <tr><td>Report BE</td><td>agregace časů · data do tabulek · filtry · záložky · GetReportCounts</td></tr>
         <tr><td>Opravy API</td><td>± čas · změna důvodu · přidání/smazání záznamu</td></tr>
         <tr><td>Export data</td><td>data ke stažení · Excel/CSV · stejné filtry jako reporty</td></tr>
         <tr><td>FE převzetí / lišta</td><td>lišta na tabletu · start/pauza/stop · předání směny · napojení API</td></tr>
@@ -329,13 +329,13 @@
             { plan: "Správa důvodů (BE) · 6 h", status: "hotovo", note: "CRUD + FE napojení." },
             { plan: "Start/Stop API · 10 h", status: "hotovo", note: "Play / Stop / prostoj · stav pracoviště." },
             { plan: "Převzetí, checklist, auto-konec · 8 h", status: "hotovo", note: "Součást měření a checklistu." },
-            { plan: "Report BE · 8 h", status: "hotovo", note: "Agregace + filtry + záložky." },
+            { plan: "Report BE · 8 h", status: "hotovo", note: "Agregace + filtry + záložky · GetReportCounts." },
             { plan: "Opravy API · 8 h", status: "hotovo", note: "Úpravy záznamů / prostojů / skrytí." },
-            { plan: "FE lišta + reporty + detail", status: "hotovo", note: "Pila / lis / CNC + živé reporty." },
+            { plan: "FE lišta + reporty + detail", status: "hotovo", note: "Pila / lis / CNC + živé reporty · GetReportCounts · paging · FE polish." },
             { plan: "FE úkoly z plánu BL", status: "hotovo", note: "DS dodal: napojení důvodů na API, živé filtry/tabulky, RecordsDetail, napojení reportů." },
             { plan: "Export data · 4 h", status: "nezacato", note: "Endpoint zatím 501 · FE vypnuté." },
             { plan: "Právě běží / Live · 2 h", status: "nezacato", note: "Záložka je · obsah ještě ne." },
-            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Checklist tablety / dokončené zakázky · ne výrobní časy." }
+            { plan: "DigiDoc údržba (mimo dodávku)", status: "castecne", note: "Dokončené zakázky zůstávají dokončené · checklist · ne výrobní časy." }
           ]},
           { phase: "kt50", items: [
             { plan: "Live / Právě běží — přesah", status: "plan", note: "Pokud nestihne KT49." },
@@ -456,8 +456,8 @@
           const top = mark.below ? "32px" : "0";
           return `<div class="tick" style="left:${mark.at * 100}%;top:${top};transform:${shift}">${mark.label}</div>`;
         }).join("");
-      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 30. 11. poledne ≈ 1,5/5.
-      const today = (5 + 7 + 7 + 7 * (1.5 / 5)) / 32;
+      // Sloupce 5+7+7+7+6=32. KT49 = 4. fáze (index 3). 1. 12. ráno ≈ 2,2/5.
+      const today = (5 + 7 + 7 + 7 * (2.2 / 5)) / 32;
       // 180px osoba + 8px gap
       const left = `calc(188px + (100% - 188px) * ${today})`;
       document.getElementById("now-label").style.left = left;

@@ -1,8 +1,8 @@
-﻿# DigiDoc-Kasper — plán a stav k 30. 11. 2026 poledne
+﻿# DigiDoc-Kasper — plán a stav k 1. 12. 2026 ráno
 
 DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100 h, testy 14 h (BL 10 + DS bugfix 4). Výjimky: svátek 17. 11.; team building 3. 12. půl + 4. 12. volno (**jen BL**; DS pracuje); DS půl dne mimo 9. 12.
 
-**Aktuální stav:** produkční BE i FE výrobních časů je **rozpracovaný a z větší části hotový** (migrace, důvody, Start/Stop, reporty, opravy, lišta na pile/lisu/CNC, detail záznamů). Zbývá hlavně **Export XLSX**, záložka **Právě běží**, doladění, testy a nasazení. DigiDoc údržba (DS/ŠJ) běží souběžně mimo plán časů.
+**Aktuální stav:** produkční BE i FE výrobních časů je **z větší části hotový** (migrace, důvody, Start/Stop, reporty, opravy, lišta, detail záznamů). DS doplňuje doladění (GetReportCounts, společné paging, FE polish lišty a detailu). Zbývá hlavně **Export XLSX**, záložka **Právě běží**, testy a nasazení. DigiDoc údržba (DS/ŠJ) běží souběžně mimo plán časů.
 
 **Pravidlo:** prototyp ≠ hotová dodávka — ten už nahrazuje produkční kód.
 
@@ -17,10 +17,10 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | DS | Migrace datového modelu | Hotovo |
 | DS | Správa důvodů (BE) | Hotovo |
 | DS | Start/Stop API | Hotovo |
-| DS | Report BE + filtry | Hotovo |
+| DS | Report BE + filtry | Hotovo · včetně GetReportCounts |
 | DS | Opravy API (záznamy / prostoje) | Hotovo |
 | DS | Převzetí / checklist / auto-konec směny | Hotovo (součást měření) |
-| DS | FE lišta měření (pila / lis / CNC) | Hotovo · napojení na API |
+| DS | FE lišta měření (pila / lis / CNC) | Hotovo · napojení na API · FE polish |
 | BL / DS | Reporty FE + filtry + detail | BL: shell/mock · DS dodal živá data a detail · Právě běží bez obsahu |
 | BL / DS | UI důvodů | BL: mock modal · DS dodal napojení na API |
 
@@ -28,9 +28,9 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 
 | Dráha | Co | Poznámka |
 | --- | --- | --- |
-| DS | DigiDoc údržba | Mimo plán časů (checklist tablety, dokončené zakázky…) |
+| DS | DigiDoc údržba | Mimo plán časů (dokončené zakázky zůstávají dokončené, checklist…) |
 | ŠJ | Výpomoc BE | DigiDoc údržba (mergy) · mimo plán časů |
-| DS | Doladění výrobních časů | Testy, race, hub, pojmenování workstation · probíhá |
+| DS | Doladění výrobních časů | Paging, GetReportCounts, FE polish lišty/detailu · probíhá |
 
 ## Zbývá (plán)
 
@@ -76,6 +76,7 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 - data pro tabulky reportů
 - filtry na BE (období, pracoviště, …)
 - podklady pro záložky přehledů
+- počty řádků záložek (GetReportCounts)
 
 ### Opravy API
 - úprava délky času (±)
@@ -124,9 +125,9 @@ DigiDoc 2.0 — výrobní časy. Chronologický plán pro DS a BL. Vývoj ≈100
 | CRUD důvodů BE · 6 h | **Hotovo** | KT49 |
 | Start/Stop API · 10 h | **Hotovo** | KT49 |
 | Převzetí, směny, checklist · 8 h | **Hotovo** | součást měření / checklist |
-| Report BE · 8 h | **Hotovo** | KT49 (před 2. 12.) |
+| Report BE · 8 h | **Hotovo** | KT49 · + GetReportCounts |
 | Opravy API · 8 h | **Hotovo** | KT49 |
-| FE lišta + reporty + detail | **Hotovo** | napojení na API |
+| FE lišta + reporty + detail | **Hotovo** | napojení + polish |
 | FE úkoly z plánu BL | **Hotovo** | DS dodal napojení důvodů, živé filtry/tabulky, RecordsDetail |
 | Export data · 4 h | Nezačato (stub 501) | KT49 |
 | Právě běží / Live · 2 h | Nezačato (záložka prázdná) | KT49–50 |
@@ -187,4 +188,4 @@ Kritická cesta: **Export + Právě běží → testy KT50 → nasazení 14. 12.
 
 ## Osa
 
-30. 11. poledne · jste tady (1. den KT49). Jádro výrobních časů (migrace, měření, reporty, opravy, lišta) hotové. Zbývá Export XLSX a Právě běží. DS/ŠJ: DigiDoc údržba mimo plán časů.
+1. 12. ráno · jste tady (2. den KT49). Jádro výrobních časů hotové; DS doladil report counts, paging a FE polish. Zbývá Export XLSX a Právě běží. DS/ŠJ: DigiDoc údržba mimo plán časů.
